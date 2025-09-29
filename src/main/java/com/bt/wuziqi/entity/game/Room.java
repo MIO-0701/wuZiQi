@@ -29,9 +29,9 @@ public class Room {
     private UserResponse user1;
     private UserResponse user2;
     private int whiteUserId;
-    private int[][] map;
-    private MatchMap matchMap;
-    private RoomConfig roomConfig;
+    private int[][] map;// 棋盘
+    private MatchMap matchMap;  // 在线表
+    private RoomConfig roomConfig;// 房间控制器
     private ObjectMapper objectMapper = new ObjectMapper();
     private UserService userService;
 
@@ -48,7 +48,7 @@ public class Room {
     public void gameSet(GameReques gameReques) {
         if(gameReques.getCol()==-1||gameReques.getRow()==-1){
             log.info("有人认输"+gameReques.getUserId());
-            try {
+            try {// 认输之后，将数据库修改，并且通知一方
                 GameResponse gameResponse = BeanTransUntil.transGameResponse(gameReques);
                 WebSocketSession session1 = matchMap.getInRoom(user1.getId());
                 WebSocketSession session2 = matchMap.getInRoom(user2.getId());
@@ -66,11 +66,11 @@ public class Room {
             }
             return;
         }
-        if(map[gameReques.getCol()][gameReques.getRow()]!=0){
+        if(map[gameReques.getCol()][gameReques.getRow()]!=0){// 违规位置
             return;
         }
         GameResponse gameResponse = BeanTransUntil.transGameResponse(gameReques);
-        if(user1==null&&user2!=null){
+        if(user1==null&&user2!=null){// 两人都断开链接
             try {
                gameResponse.setUserId(user2.getId());
                 matchMap.getInRoom(user2.getId()).sendMessage(new TextMessage(objectMapper.writeValueAsString(Response.success(gameResponse))));
@@ -81,7 +81,7 @@ public class Room {
         if(gameReques.getUserId()==user1.getId()){
             map[gameReques.getCol()][gameReques.getRow()]=1;
         }
-        if(user1!=null&&user2==null){
+        if(user1!=null&&user2==null){// 一人断开链接，便会判负
             try {
                 gameResponse.setUserId(user1.getId());
                 matchMap.getInRoom(user1.getId()).sendMessage(new TextMessage(objectMapper.writeValueAsString(Response.success(gameResponse))));
@@ -102,7 +102,7 @@ public class Room {
         } catch (Exception e) {
             return;
         }
-        if(winId!=0){
+        if(winId!=0){// 如果出现胜利者，便会修改数据库
             session1.getAttributes().put(Contstant.WIN_ID,winId);
             session2.getAttributes().put(Contstant.WIN_ID,winId);
             UserResponse userInfo1 = (UserResponse) session1.getAttributes().get(Contstant.SESSION_USERNAME);
@@ -136,7 +136,7 @@ public class Room {
 
     }
 
-    private void winAfter(UserResponse userInfo1, UserResponse userInfo2, int winId){
+    private void winAfter(UserResponse userInfo1, UserResponse userInfo2, int winId){// 胜利判断
         UserInfo user01= BeanTransUntil.transUserInfo(userInfo1);
         UserInfo user02= BeanTransUntil.transUserInfo(userInfo2);
         if(winId==user1.getId()){

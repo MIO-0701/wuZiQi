@@ -8,7 +8,7 @@ import java.util.concurrent.ConcurrentMap;
 
 @Component
 public class MatchMap {
-    private ConcurrentMap<Integer, WebSocketSession> userMap= new ConcurrentHashMap<>();
+    private ConcurrentMap<Integer, WebSocketSession> userMap= new ConcurrentHashMap<>();// 是否在大厅在线
 
     private ConcurrentMap<Integer, WebSocketSession> roomMap= new ConcurrentHashMap<>();// 游戏在线
 

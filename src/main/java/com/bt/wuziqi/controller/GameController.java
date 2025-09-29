@@ -41,8 +41,7 @@ public class GameController extends TextWebSocketHandler {
     @Override
     public void afterConnectionEstablished(WebSocketSession session) throws Exception {
         UserResponse userInfo =(UserResponse) session.getAttributes().get(Contstant.SESSION_USERNAME);
-        // TODO判断是否多开
-        if(matchMap.get(userInfo.getId())!=null||matchMap.getInRoom(userInfo.getId())!=null){
+        if(matchMap.get(userInfo.getId())!=null||matchMap.getInRoom(userInfo.getId())!=null){// 有人多开
             session.sendMessage(new TextMessage(objectMapper.writeValueAsString(Response.error("请勿重复登录"))));
             session.close();
         }

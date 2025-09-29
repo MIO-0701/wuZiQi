@@ -7,8 +7,8 @@ import java.util.concurrent.ConcurrentMap;
 
 @Component
 public class RoomConfig {
-    private ConcurrentMap<String, Room> roomMap=new ConcurrentHashMap<>();
-    private ConcurrentMap<Integer,String> userInRoomMap =new ConcurrentHashMap<>();
+    private ConcurrentMap<String, Room> roomMap=new ConcurrentHashMap<>();// 通过房间id查询房间
+    private ConcurrentMap<Integer,String> userInRoomMap =new ConcurrentHashMap<>();// 通过用户id查询房间id
 
     public void addRoom(Room room, int userId1, int userId2)
     {

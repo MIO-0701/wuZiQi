@@ -29,8 +29,8 @@ public class UserServiceImpl implements UserService {
         UserInfo userInfo = userMapper.selectOne(
                 new LambdaQueryWrapper<UserInfo>().eq(UserInfo::getUsername, reques.getUsername())
                         .eq(UserInfo::getDeleteFlag, Contstant.DELETE_FLAG_NO)
-        );
-        if(SecurityUtil.verify(reques.getPassword(), userInfo.getPassword())){
+        );// 查询用户
+        if(SecurityUtil.verify(reques.getPassword(), userInfo.getPassword())){// 将用户密码加密再比对
             return  new UserLoginResponse(userInfo.getId(),JwtUntil.createJwt(BeanTransUntil.userMap(userInfo)));
         }
         return null;
@@ -45,14 +45,8 @@ public class UserServiceImpl implements UserService {
         userInfo.setWinCount(0);
         if(userMapper.selectOne(new LambdaQueryWrapper<UserInfo>()
                 .eq(UserInfo::getUsername, reques.getUsername())
-                .eq(UserInfo::getDeleteFlag, Contstant.DELETE_FLAG_NO))!=null) {
-
-
-            if (reques.getUsername() == userMapper.selectOne(new LambdaQueryWrapper<UserInfo>()
-                    .eq(UserInfo::getUsername, reques.getUsername())
-                    .eq(UserInfo::getDeleteFlag, Contstant.DELETE_FLAG_NO)).getUsername()) {
+                .eq(UserInfo::getDeleteFlag, Contstant.DELETE_FLAG_NO))!=null) {// 用户已存在
                 return false;
-            }
         }
         int insert = userMapper.insert(userInfo);
         if (insert > 0) {
