@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>五子棋 - 主界面</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="container">
+        <div id="main-screen" class="screen active">
+            <h1>五子棋游戏</h1>
+            <div class="user-info">
+                <div class="info-card">
+                    <h3>用户名</h3>
+                    <p id="main-username">-</p>
+                </div>
+                <div class="info-card">
+                    <h3>天梯分数</h3>
+                    <p id="main-score">-</p>
+                </div>
+                <div class="info-card">
+                    <h3>总对局数</h3>
+                    <p id="main-totalCount">-</p>
+                </div>
+                <div class="info-card">
+                    <h3>胜利数</h3>
+                    <p id="main-winCount">-</p>
+                </div>
+            </div>
+            
+            <div class="match-section">
+                <button id="match-btn" class="match-btn">开始匹配</button>
+                <div id="matching-info" class="matching-info">
+                    <p>匹配中，请稍候...</p>
+                    <button id="cancel-match-btn" class="cancel-btn">取消匹配</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/ui.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/match.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>

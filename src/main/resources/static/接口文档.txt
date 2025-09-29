@@ -1,0 +1,95 @@
+现在需要你制作五子棋的前端项目，要做到前后端分离，需要向后端的服务器发送请求。
+后端返回的请求基本都是json格式，并且大部分具有统一返回格式：
+{
+    "code": 0,
+    "message": “",
+    "data": ;
+}
+code为状态码，message为错误信息，data才是数据。
+1.登录界面，向/user/login发送POST请求，发送格式为：
+{
+    "username": "用户名",
+    "password": "密码"
+}
+后端则会在data中返回json：
+{
+    "id":0,
+    "token":""
+}
+token需要你发到请求头中，后续发送请求都需要它在后端进行登录验证。
+2. 注册界面，向/user/register发送POST请求，发送格式为：
+{
+    "username": "用户名",
+    "password": "密码"
+}
+后端在data中放boolen值，true为注册成功，false为注册失败，失败原因为用户名已存在。再注册完成后跳转到登录界面。
+3.主界面 
+向后端/user/getUser发送get请求，传id参数，值是在登录时返回的id。
+后端返回在data中json：
+{
+    "id":0,
+    "username":"",
+    "score":0,
+    "totalCount":0,
+    "winCount":0;
+}
+其中id为用户id，username为用户名，score为用户天梯分数，totalCount为用户总对局数，winCount为用户胜利数。需要你显示在主界面中。主界面还需要有匹配按钮，按下后开始匹配并且出现匹配中界面。还需要可以取消匹配，按下匹配按钮后向后端/match开启WebSocket请求模式，如果链接成功，后端会在data中携带true，表示链接成功，这时需要你发送json格式
+{
+    "code": 0,
+    "message": “",
+    "data": ”startMatch“/stopMatch“;
+}
+stopMatch表示开始匹配，stopMatch表示取消匹配。
+如果匹配到人的话，后端会发送json格式：
+{
+    "code": 0,
+    "message": “",
+    "data": {
+        "id":0,
+        "username":"",
+        "score":0,
+        "totalCount":0,
+        "winCount":0;
+    }
+}
+data中是对方的信息
+4，游戏界面 
+进入游戏界面时，对后段/game建立WebSocket请求，链接成功后，后端会返回json格式：
+{
+    "code": 0,
+    "message": “",
+    "data": {
+        "roomId":"",
+        thisUserId":0,
+        "thatUserId":0,
+        "whiteUserId":0;
+    }
+}
+在data中，roomId为房间id，thisUserId为当前用户id，thatUserId为对方id，whiteUserId为白棋id。
+你需要构建棋盘，点击棋盘，便向后端发送json
+{
+    "message":"",
+    "userId":0,
+    "row":0,
+    "col":0;
+}
+其中message为错误信息，userId为用户id，row为行，col为列。后端则会返回json
+{
+    "code": 0,
+    "message": “",
+    "data":{
+        "message":"",
+        "userId":0,
+        "row":0,
+        "col":0,
+        "winId":0,
+    }
+}
+其中message为错误信息，userId为用户id，row为行，col为列，winId为胜利者id。如果为0则然没有胜利者。如果需要认输，则给后端发送json格式
+{
+    "message":"",
+    "userId":0,
+    "row":-1,
+    "col":-1;
+}
+userId为用户id。

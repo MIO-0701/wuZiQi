@@ -1,0 +1,9 @@
+spring:
+  application:
+  name: wuZiQi
+  datasource:
+    url: jdbc:mysql://127.0.0.1:3306/wu_zi_qi_db?characterEncoding=utf8&useSSL=false
+    username: root
+    password: 1446180775
+    driver-class-name: com.mysql.cj.jdbc.Driver
+

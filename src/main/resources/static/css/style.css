@@ -1,0 +1,403 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Microsoft YaHei', sans-serif;
+}
+
+body {
+    background: linear-gradient(135deg, #1a2a6c, #b21f1f, #fdbb2d);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.container {
+    width: 100%;
+    max-width: 1200px;
+    background-color: rgba(255, 255, 255, 0.9);
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    overflow: hidden;
+}
+
+.screen {
+    display: none;
+    padding: 30px;
+    min-height: 600px;
+}
+
+.screen.active {
+    display: block;
+}
+
+h1 {
+    text-align: center;
+    margin-bottom: 30px;
+    color: #333;
+    font-size: 2.5rem;
+}
+
+h2 {
+    text-align: center;
+    margin-bottom: 20px;
+    color: #444;
+}
+
+.form-container {
+    max-width: 400px;
+    margin: 0 auto;
+    background-color: white;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: bold;
+    color: #555;
+}
+
+input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    font-size: 16px;
+}
+
+button {
+    width: 100%;
+    padding: 12px;
+    background-color: #4CAF50;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 16px;
+    transition: background-color 0.3s;
+}
+
+button:hover {
+    background-color: #45a049;
+}
+
+.link-text {
+    text-align: center;
+    margin-top: 20px;
+}
+
+.link-text a {
+    color: #4CAF50;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.link-text a:hover {
+    text-decoration: underline;
+}
+
+.user-info {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-around;
+    margin-bottom: 30px;
+}
+
+.info-card {
+    background-color: white;
+    border-radius: 10px;
+    padding: 20px;
+    margin: 10px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    flex: 1;
+    min-width: 200px;
+    text-align: center;
+}
+
+.info-card h3 {
+    color: #555;
+    margin-bottom: 10px;
+}
+
+.info-card p {
+    font-size: 24px;
+    font-weight: bold;
+    color: #333;
+}
+
+.match-section {
+    text-align: center;
+    margin-top: 40px;
+}
+
+.match-btn {
+    width: 200px;
+    margin: 0 auto;
+    background-color: #2196F3;
+}
+
+.match-btn:hover {
+    background-color: #0b7dda;
+}
+
+.cancel-btn {
+    background-color: #f44336;
+}
+
+.cancel-btn:hover {
+    background-color: #d32f2f;
+}
+
+.matching-info {
+    margin-top: 20px;
+    padding: 15px;
+    background-color: #e7f3ff;
+    border-radius: 5px;
+    display: none;
+}
+
+.game-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-around;
+}
+
+.game-board {
+    flex: 1;
+    min-width: 500px;
+    margin-right: 20px;
+}
+
+.game-info {
+    flex: 0 0 300px;
+    background-color: white;
+    border-radius: 10px;
+    padding: 20px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+.board {
+    width: 100%;
+    max-width: 500px;
+    height: 500px;
+    background-color: #deb887;
+    margin: 0 auto;
+    position: relative;
+    border: 2px solid #8B4513;
+}
+
+.board-line {
+    position: absolute;
+    background-color: #000;
+}
+
+.horizontal-line {
+    width: 100%;
+    height: 1px;
+    left: 0;
+}
+
+.vertical-line {
+    width: 1px;
+    height: 100%;
+    top: 0;
+}
+
+.piece {
+    position: absolute;
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    /* 添加边框以确保在移动端也能正确显示 */
+    border: 1px solid #333;
+}
+
+.black {
+    background-color: #000;
+    box-shadow: 0 0 5px rgba(0, 0, 0, 0.5);
+}
+
+.white {
+    background-color: #fff;
+    box-shadow: 0 0 5px rgba(0, 0, 0, 0.5);
+}
+
+.player-info {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 20px;
+}
+
+.player {
+    text-align: center;
+    padding: 10px;
+    border-radius: 5px;
+    width: 48%;
+}
+
+.current-player {
+    background-color: #e7f3ff;
+    border: 2px solid #2196F3;
+}
+
+.game-controls {
+    margin-top: 20px;
+}
+
+.surrender-btn {
+    background-color: #f44336;
+}
+
+.message-box {
+    margin-top: 20px;
+    padding: 10px;
+    background-color: #f5f5f5;
+    border-radius: 5px;
+    min-height: 100px;
+    max-height: 200px;
+    overflow-y: auto;
+}
+
+.error-message {
+    color: #f44336;
+    text-align: center;
+    margin-top: 10px;
+    padding: 10px;
+    background-color: #ffebee;
+    border-radius: 5px;
+    display: none;
+}
+
+/* 移动端适配 */
+@media screen and (max-width: 768px) {
+    body {
+        padding: 10px;
+    }
+    
+    .container {
+        border-radius: 10px;
+    }
+    
+    .screen {
+        padding: 15px;
+    }
+    
+    h1 {
+        font-size: 2rem;
+        margin-bottom: 20px;
+    }
+    
+    h2 {
+        font-size: 1.5rem;
+        margin-bottom: 15px;
+    }
+    
+    .form-container {
+        padding: 20px;
+    }
+    
+    .info-card {
+        min-width: 100%;
+        margin: 5px 0;
+        padding: 15px;
+    }
+    
+    .info-card p {
+        font-size: 20px;
+    }
+    
+    .game-container {
+        flex-direction: column;
+    }
+    
+    .game-board {
+        min-width: auto;
+        margin-right: 0;
+        margin-bottom: 20px;
+    }
+    
+    .game-info {
+        flex: 0 0 auto;
+        width: 100%;
+    }
+    
+    .board {
+        height: 90vw;
+        max-width: 90vw;
+        max-height: 90vw;
+    }
+    
+    .piece {
+        width: 6vw;
+        height: 6vw;
+        /* 确保移动端棋子正确显示 */
+        min-width: 12px;
+        min-height: 12px;
+    }
+    
+    .player-info {
+        flex-direction: column;
+    }
+    
+    .player {
+        width: 100%;
+        margin-bottom: 10px;
+    }
+    
+    .message-box {
+        max-height: 150px;
+    }
+}
+
+@media screen and (max-width: 480px) {
+    body {
+        padding: 5px;
+    }
+    
+    .screen {
+        padding: 10px;
+    }
+    
+    h1 {
+        font-size: 1.8rem;
+    }
+    
+    h2 {
+        font-size: 1.3rem;
+    }
+    
+    .form-container {
+        padding: 15px;
+    }
+    
+    input, button {
+        padding: 10px;
+        font-size: 14px;
+    }
+    
+    .board {
+        height: 85vw;
+        max-width: 85vw;
+        max-height: 85vw;
+    }
+    
+    .piece {
+        width: 7vw;
+        height: 7vw;
+        /* 确保移动端棋子正确显示 */
+        min-width: 10px;
+        min-height: 10px;
+    }
+    
+    .info-card p {
+        font-size: 18px;
+    }
+}
